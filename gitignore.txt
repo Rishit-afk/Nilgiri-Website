@@ -1,0 +1,5 @@
+fix_nav.py
+fix_seed_data.py
+*.md
+.gemini/
+.DS_Store

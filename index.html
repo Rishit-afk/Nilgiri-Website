@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Nilgiri House — The official digital home of Nilgiri House, IIT Delhi. Hostel portal for residents, wardens, and staff." />
+  <title>Nilgiri House | IIT Delhi</title>
+
+  <!-- Favicon placeholder -->
+  <link rel="icon" type="image/png" href="assets/nilgiri-logo.png" />
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="styles/design-system.css" />
+
+  <!-- Inline styles for this page only -->
+  <style>
+    /* Hero section */
+    .hero {
+      background: linear-gradient(160deg, var(--color-navy-dark) 0%, var(--color-navy) 45%, var(--color-teal) 100%);
+      color: var(--color-text-on-dark);
+      padding-block: var(--space-24) var(--space-20);
+      position: relative;
+      overflow: hidden;
+      min-height: calc(100svh - var(--header-height));
+      display: flex;
+      align-items: center;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.035) 1px, transparent 0);
+      background-size: 32px 32px;
+      pointer-events: none;
+    }
+    .hero-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(59,156,195,0.15) 0%, transparent 70%);
+      top: -100px; right: -100px;
+      pointer-events: none;
+    }
+    .hero-glow-2 {
+      position: absolute;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(26,74,110,0.4) 0%, transparent 70%);
+      bottom: -80px; left: -60px;
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: var(--space-3);
+      padding: var(--space-2) var(--space-4);
+      background: rgba(59,156,195,0.15);
+      border: 1px solid rgba(59,156,195,0.3);
+      border-radius: var(--radius-full);
+      font-size: var(--text-xs); font-weight: var(--fw-semi);
+      letter-spacing: var(--ls-widest); text-transform: uppercase;
+      color: var(--color-accent-hover); margin-bottom: var(--space-6);
+    }
+    .hero-logo-mark {
+      width: 80px; height: 80px;
+      object-fit: contain;
+      margin-bottom: var(--space-6);
+      filter: drop-shadow(0 4px 20px rgba(59,156,195,0.4)) brightness(1.1);
+      mix-blend-mode: screen;
+      animation: float 4s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-8px); }
+    }
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      font-weight: var(--fw-extrabold);
+      line-height: var(--lh-tight);
+      letter-spacing: var(--ls-tight);
+      color: var(--color-ivory);
+      margin-bottom: var(--space-5);
+    }
+    .hero-subtitle {
+      font-size: clamp(var(--text-base), 2vw, var(--text-lg));
+      color: var(--color-text-on-dark-2);
+      line-height: var(--lh-loose);
+      max-width: 580px;
+      margin-bottom: var(--space-10);
+    }
+    .hero-ctas { display: flex; gap: var(--space-4); flex-wrap: wrap; }
+    .hero-stats {
+      display: flex; gap: var(--space-8); margin-top: var(--space-14);
+      padding-top: var(--space-8);
+      border-top: 1px solid rgba(255,255,255,0.1);
+      flex-wrap: wrap;
+    }
+    .hero-stat-value {
+      font-family: var(--font-serif);
+      font-size: var(--text-3xl);
+      font-weight: var(--fw-extrabold);
+      color: var(--color-ivory);
+      line-height: 1;
+    }
+    .hero-stat-label { font-size: var(--text-xs); color: var(--color-text-on-dark-2); letter-spacing: var(--ls-wide); margin-top: var(--space-1); }
+
+    /* Component Showcase */
+    .showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: var(--space-5);
+    }
+
+    /* Quick actions showcase */
+    .quick-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-4);
+    }
+    @media (min-width: 640px) {
+      .quick-actions-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      .quick-actions-grid { grid-template-columns: repeat(6, 1fr); }
+    }
+
+    /* Stat cards */
+    .stat-card {
+      padding: var(--space-5) var(--space-6);
+      background: var(--color-warm-white);
+      border: 1px solid var(--color-border-warm);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+    }
+    .stat-card-value {
+      font-family: var(--font-serif);
+      font-size: var(--text-4xl);
+      font-weight: var(--fw-extrabold);
+      color: var(--color-navy);
+      line-height: 1;
+    }
+    .stat-card-label {
+      font-size: var(--text-xs);
+      font-weight: var(--fw-semi);
+      color: var(--color-text-muted);
+      letter-spacing: var(--ls-wide);
+      text-transform: uppercase;
+      margin-top: var(--space-2);
+    }
+    .stat-card-sub {
+      font-size: var(--text-xs);
+      color: var(--color-text-light);
+      margin-top: var(--space-1);
+    }
+    .stat-card-icon {
+      width: 40px; height: 40px;
+      background: var(--color-info-light);
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      margin-bottom: var(--space-4);
+    }
+
+    /* component demo section pill label */
+    .demo-section-title {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      margin-bottom: var(--space-5);
+      font-family: var(--font-serif);
+      font-size: var(--text-xl);
+      font-weight: var(--fw-semi);
+      color: var(--color-text-primary);
+    }
+    .demo-section-title .chip { margin-left: auto; }
+  </style>
+</head>
+
+<body>
+  <!-- ═══════════════════════════════════════════════
+       DRAWER OVERLAY
+  ════════════════════════════════════════════════ -->
+  <div class="drawer-overlay" id="drawerOverlay" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════════
+       SIDE DRAWER
+  ════════════════════════════════════════════════ -->
+  <nav class="drawer" id="drawer" role="navigation" aria-label="Mobile navigation">
+    <div class="drawer-header">
+      <span class="drawer-brand">Nilgiri House</span>
+      <button class="drawer-close" id="drawerClose" aria-label="Close menu">✕</button>
+    </div>
+
+    <div class="drawer-nav">
+      <a href="index.html"       class="drawer-nav-link active" data-page="home">
+        <svg class="drawer-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Home
+      </a>
+      <a href="pages/contacts.html" class="drawer-nav-link" data-page="contacts">
+        <svg class="drawer-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Contacts
+      </a>
+      <a href="pages/guest-house.html" class="drawer-nav-link" data-page="guest-house">
+        <svg class="drawer-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+        Guest House
+      </a>
+      <a href="pages/complaints.html" class="drawer-nav-link" data-page="complaints">
+        <svg class="drawer-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        Complaints
+      </a>
+      <a href="pages/inventory.html" class="drawer-nav-link" data-page="inventory">
+        <svg class="drawer-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        Inventory
+      </a>
+      <a href="pages/events.html" class="drawer-nav-link" data-page="events">
+        <svg class="drawer-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Events
+      </a>
+    </div>
+
+    <div class="drawer-footer">
+      <p class="drawer-footer-text">Nilgiri House · IIT Delhi · Est. 1961</p>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════════
+       STICKY HEADER
+  ════════════════════════════════════════════════ -->
+  <header class="site-header" id="siteHeader" role="banner">
+    <div class="container">
+      <div class="header-inner">
+
+        <!-- Brand -->
+        <a href="index.html" class="header-brand" aria-label="Nilgiri House Home">
+          <img src="assets/nilgiri-logo.png" alt="Nilgiri House Logo" class="header-logo" id="headerLogo" />
+          <div class="header-brand-text">
+            <span class="header-brand-name">Nilgiri House</span>
+            <span class="header-brand-tagline">Teamwork makes dream work</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="header-nav" aria-label="Main navigation">
+          <a href="index.html"              class="nav-link active">Home</a>
+          <a href="pages/contacts.html"     class="nav-link">Contacts</a>
+          <a href="pages/guest-house.html"  class="nav-link">Guest House</a>
+          <a href="pages/complaints.html"   class="nav-link">Complaints</a>
+          <a href="pages/inventory.html"    class="nav-link">Inventory</a>
+          <a href="pages/events.html"       class="nav-link">Events</a>
+        </nav>
+
+        <!-- Hamburger -->
+        <button class="hamburger" id="hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="drawer">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════
+       PAGE WRAPPER
+  ════════════════════════════════════════════════ -->
+  <div class="page-wrapper">
+    <main class="main-content">
+
+      <!-- ── HERO ───────────────────────────────── -->
+      <section class="hero" aria-label="Hero banner">
+        <div class="hero-glow"   aria-hidden="true"></div>
+        <div class="hero-glow-2" aria-hidden="true"></div>
+        <div class="container">
+          <div class="hero-content">
+            <img src="assets/nilgiri-logo.png" alt="" class="hero-logo-mark" aria-hidden="true" id="heroLogo" />
+            <h1 class="hero-title">
+              Nilgiri House
+            </h1>
+            <div style="font-family: var(--font-serif); font-size: clamp(1.25rem, 3vw, 2rem); color: #3B9CC3; font-style: normal; margin-top: calc(var(--space-4) * -1); margin-bottom: var(--space-4);">
+              Teamwork makes dream work
+            </div>
+            <p class="hero-subtitle" style="color: var(--color-ivory); font-weight: var(--fw-medium); margin-bottom: var(--space-3); font-size: clamp(1.125rem, 2vw, 1.25rem);">
+              More than a hostel. A legacy of teamwork, warmth, pride, and performance.
+            </p>
+            <p class="hero-subtitle" style="margin-bottom: var(--space-8);">
+              Nilgiri House is a student-led community built on responsibility, participation, and shared spirit. From hostel life and achievements to daily utility and support, this website should feel like a digital home for the people of Nilgiri.
+            </p>
+            <div class="hero-ctas">
+              <a href="#nilbull-legacy" class="btn btn-primary btn-lg">Explore Nilgiri</a>
+              <a href="#quick-access" class="btn btn-on-dark btn-lg">Quick Access</a>
+            </div>
+            <div class="hero-stats">
+              <div>
+                <div class="hero-stat-value">450+</div>
+                <div class="hero-stat-label">Residents</div>
+              </div>
+              <div>
+                <div class="hero-stat-value">12</div>
+                <div class="hero-stat-label">Guest Rooms</div>
+              </div>
+              <div>
+                <div class="hero-stat-value">1961</div>
+                <div class="hero-stat-label">Established</div>
+              </div>
+              <div>
+                <div class="hero-stat-value">NilBull</div>
+                <div class="hero-stat-label">Our Spirit</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── QUICK ACTIONS ──────────────────────── -->
+      <section id="quick-access" class="section-sm section--surface" aria-label="Quick actions">
+        <div class="container">
+          <div class="section-heading">
+            <div class="section-label">Portal</div>
+            <h2 class="section-title">Quick Access</h2>
+            <p class="section-subtitle">Jump to the most-used sections of the Nilgiri House portal.</p>
+          </div>
+
+          <div class="quick-actions-grid">
+            <a href="pages/contacts.html" class="action-tile">
+              <div class="action-tile-icon">👥</div>
+              <div class="action-tile-label">Point of Contact</div>
+              <div class="action-tile-desc">Wardens & staff</div>
+            </a>
+            <a href="pages/guest-house.html" class="action-tile">
+              <div class="action-tile-icon">🏨</div>
+              <div class="action-tile-label">Guest House Status</div>
+              <div class="action-tile-desc">Check availability</div>
+            </a>
+            <a href="pages/complaints.html" class="action-tile">
+              <div class="action-tile-icon">🍲</div>
+              <div class="action-tile-label">Raise Mess Issue</div>
+              <div class="action-tile-desc">Food & dining</div>
+            </a>
+            <a href="pages/complaints.html" class="action-tile">
+              <div class="action-tile-icon">🔧</div>
+              <div class="action-tile-label">Raise Maintenance Issue</div>
+              <div class="action-tile-desc">Room & facilities</div>
+            </a>
+            <a href="pages/inventory.html" class="action-tile">
+              <div class="action-tile-icon">📦</div>
+              <div class="action-tile-label">Inventory</div>
+              <div class="action-tile-desc">Track hostel items</div>
+            </a>
+            <a href="pages/events.html" class="action-tile">
+              <div class="action-tile-icon">🎉</div>
+              <div class="action-tile-label">Upcoming Events</div>
+              <div class="action-tile-desc">What's happening</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── STATS STRIP ────────────────────────── -->
+      <section class="section-sm" aria-label="Hostel statistics">
+        <div class="container">
+          <div class="grid grid-4">
+            <div class="stat-card">
+              <div class="stat-card-icon">🏠</div>
+              <div class="stat-card-value">450</div>
+              <div class="stat-card-label">Residents</div>
+              <div class="stat-card-sub">Current occupancy</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-icon">🛏</div>
+              <div class="stat-card-value">12</div>
+              <div class="stat-card-label">Guest Rooms</div>
+              <div class="stat-card-sub">Available this week</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-icon">📋</div>
+              <div class="stat-card-value">3</div>
+              <div class="stat-card-label">Open Complaints</div>
+              <div class="stat-card-sub">Avg response: 2 days</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-icon">🎉</div>
+              <div class="stat-card-value">2</div>
+              <div class="stat-card-label">Upcoming Events</div>
+              <div class="stat-card-sub">Next: Hostel Night</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── 1. ABOUT NILGIRI ──────────────────────── -->
+      <section id="nilbull-legacy" class="section" aria-label="About Nilgiri House">
+        <div class="container">
+          <div class="grid grid-2 gap-8" style="align-items: center;">
+            <div>
+              <div class="section-label">Our Spirit</div>
+              <h2 class="section-title">More Than a Hostel</h2>
+              <p class="section-subtitle" style="margin-bottom: 0;">
+                Nilgiri is a house built on teamwork, ownership, and shared culture. It is a place where students live, lead, organize, solve, celebrate, and carry forward a sense of house identity.
+              </p>
+            </div>
+            <div class="grid grid-2 gap-4">
+              <div class="stat-card" style="box-shadow: none; background: transparent;">
+                <div class="stat-card-icon">🐂</div>
+                <div class="stat-card-value" style="font-size: var(--text-2xl);">Strength</div>
+                <div class="stat-card-sub">Resilience as a unit</div>
+              </div>
+              <div class="stat-card" style="box-shadow: none; background: transparent;">
+                <div class="stat-card-icon">🤝</div>
+                <div class="stat-card-value" style="font-size: var(--text-2xl);">Teamwork</div>
+                <div class="stat-card-sub">Achieving more together</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── 2. POC PREVIEW ────────────────────────── -->
+      <section class="section section--surface" aria-label="Points of Contact">
+        <div class="container">
+          <div class="section-heading">
+            <div class="section-label">Directory</div>
+            <h2 class="section-title">Find the Right Person Quickly</h2>
+            <p class="section-subtitle">Reach out to the student representatives for various house affairs.</p>
+          </div>
+          <div class="grid grid-3 gap-4">
+            <div class="card card-sm">
+              <div class="flex" style="justify-content:space-between; align-items:flex-start; margin-bottom:var(--space-3);">
+                <div class="text-xl">🏃‍♂️</div>
+                <span class="chip chip-neutral">Sports</span>
+              </div>
+              <div style="font-family:var(--font-serif); font-weight:var(--fw-bold); font-size:var(--text-lg); margin-bottom:var(--space-1);">Sports Secretary</div>
+              <p class="text-sm text-muted" style="margin-bottom:var(--space-4);">For all sports inventory and intra-hostel events.</p>
+              <a href="pages/contacts.html" class="btn btn-ghost" style="padding:0;">View Contacts →</a>
+            </div>
+            <div class="card card-sm">
+              <div class="flex" style="justify-content:space-between; align-items:flex-start; margin-bottom:var(--space-3);">
+                <div class="text-xl">🎭</div>
+                <span class="chip chip-neutral">Culturals</span>
+              </div>
+              <div style="font-family:var(--font-serif); font-weight:var(--fw-bold); font-size:var(--text-lg); margin-bottom:var(--space-1);">Cultural Secretary</div>
+              <p class="text-sm text-muted" style="margin-bottom:var(--space-4);">For music room, dance practices, and BRCA events.</p>
+              <a href="pages/contacts.html" class="btn btn-ghost" style="padding:0;">View Contacts →</a>
+            </div>
+            <div class="card card-sm">
+              <div class="flex" style="justify-content:space-between; align-items:flex-start; margin-bottom:var(--space-3);">
+                <div class="text-xl">💻</div>
+                <span class="chip chip-neutral">Technology</span>
+              </div>
+              <div style="font-family:var(--font-serif); font-weight:var(--fw-bold); font-size:var(--text-lg); margin-bottom:var(--space-1);">Tech Secretary</div>
+              <p class="text-sm text-muted" style="margin-bottom:var(--space-4);">For computer room, Wi-Fi issues, and BSA events.</p>
+              <a href="pages/contacts.html" class="btn btn-ghost" style="padding:0;">View Contacts →</a>
+            </div>
+            <div class="card card-sm">
+              <div class="flex" style="justify-content:space-between; align-items:flex-start; margin-bottom:var(--space-3);">
+                <div class="text-xl">🏛</div>
+                <span class="chip chip-neutral">SAC</span>
+              </div>
+              <div style="font-family:var(--font-serif); font-weight:var(--fw-bold); font-size:var(--text-lg); margin-bottom:var(--space-1);">SAC Rep</div>
+              <p class="text-sm text-muted" style="margin-bottom:var(--space-4);">Student Affairs Council representation and welfare.</p>
+              <a href="pages/contacts.html" class="btn btn-ghost" style="padding:0;">View Contacts →</a>
+            </div>
+            <div class="card card-sm">
+              <div class="flex" style="justify-content:space-between; align-items:flex-start; margin-bottom:var(--space-3);">
+                <div class="text-xl">🔧</div>
+                <span class="chip chip-neutral">Maintenance</span>
+              </div>
+              <div style="font-family:var(--font-serif); font-weight:var(--fw-bold); font-size:var(--text-lg); margin-bottom:var(--space-1);">Maint Secretary</div>
+              <p class="text-sm text-muted" style="margin-bottom:var(--space-4);">For room repairs, washing machines, and water coolers.</p>
+              <a href="pages/contacts.html" class="btn btn-ghost" style="padding:0;">View Contacts →</a>
+            </div>
+            <div class="card card-sm">
+              <div class="flex" style="justify-content:space-between; align-items:flex-start; margin-bottom:var(--space-3);">
+                <div class="text-xl">🍲</div>
+                <span class="chip chip-neutral">Mess</span>
+              </div>
+              <div style="font-family:var(--font-serif); font-weight:var(--fw-bold); font-size:var(--text-lg); margin-bottom:var(--space-1);">Mess Secretary</div>
+              <p class="text-sm text-muted" style="margin-bottom:var(--space-4);">For menu changes, food quality, and BHM affairs.</p>
+              <a href="pages/contacts.html" class="btn btn-ghost" style="padding:0;">View Contacts →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── 3. GUEST HOUSE & 4. COMPLAINTS ────────── -->
+      <section class="section" aria-label="Services Setup">
+        <div class="container">
+          <div class="grid grid-2 gap-6">
+            
+            <!-- Guest House -->
+            <div>
+              <div class="section-heading mb-4">
+                <div class="section-label">Accommodation</div>
+                <h2 class="section-title text-2xl">Guest House Status</h2>
+              </div>
+              <div class="card card-accent" style="height: calc(100% - 70px);">
+                <div class="flex" style="justify-content:space-between; align-items:center; margin-bottom:var(--space-6);">
+                  <div style="font-size: 3rem;">🛏</div>
+                  <span class="chip chip-success">Available</span>
+                </div>
+                <div style="font-family:var(--font-serif); font-weight:var(--fw-bold); font-size:var(--text-xl); color:var(--color-navy); margin-bottom:var(--space-2);">
+                  2 Rooms Currently Empty
+                </div>
+                <p class="text-sm text-muted" style="margin-bottom:var(--space-6);">
+                  Rooms can be booked by residents for visiting parents or alumni. Approvals are subject to warden's discretion.
+                </p>
+                <a href="pages/guest-house.html" class="btn btn-primary" style="width:100%; justify-content:center;">View Full Status & Book</a>
+              </div>
+            </div>
+
+            <!-- Complaints -->
+            <div>
+              <div class="section-heading mb-4">
+                <div class="section-label">Support</div>
+                <h2 class="section-title text-2xl">Need to Report an Issue?</h2>
+              </div>
+              <div class="flex flex-col gap-4" style="height: calc(100% - 70px);">
+                <a href="pages/complaints.html" class="card card-sm" style="flex:1; display:flex; align-items:center; gap:var(--space-4);">
+                  <div style="width:48px; height:48px; background:var(--color-surface); border-radius:var(--radius-md); display:flex; align-items:center; justify-content:center; font-size:1.5rem;">🍲</div>
+                  <div>
+                    <div style="font-weight:var(--fw-bold); color:var(--color-text-primary); margin-bottom:2px;">Mess Issue Form</div>
+                    <div class="text-sm text-muted">Food quality, hygiene, or staff behavior</div>
+                  </div>
+                  <div style="margin-left:auto; color:var(--color-text-light);">→</div>
+                </a>
+                <a href="pages/complaints.html" class="card card-sm" style="flex:1; display:flex; align-items:center; gap:var(--space-4);">
+                  <div style="width:48px; height:48px; background:var(--color-surface); border-radius:var(--radius-md); display:flex; align-items:center; justify-content:center; font-size:1.5rem;">🔧</div>
+                  <div>
+                    <div style="font-weight:var(--fw-bold); color:var(--color-text-primary); margin-bottom:2px;">Maintenance Issue Form</div>
+                    <div class="text-sm text-muted">Room repairs, electrical, or plumbing</div>
+                  </div>
+                  <div style="margin-left:auto; color:var(--color-text-light);">→</div>
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ── 5. EVENTS & 6. INVENTORY ──────────────── -->
+      <section class="section section--surface" aria-label="Events and Resources">
+        <div class="container">
+          <div class="grid grid-2 gap-8">
+            
+            <!-- Events -->
+            <div>
+              <div class="section-heading">
+                <div class="section-label">Calendar</div>
+                <h2 class="section-title">What's Coming Up</h2>
+              </div>
+              <div class="flex flex-col gap-3">
+                <a href="pages/events.html" class="event-card">
+                  <div class="event-date-block">
+                    <div class="event-date-day">22</div>
+                    <div class="event-date-month">Mar</div>
+                  </div>
+                  <div class="event-info">
+                    <div class="event-title">Nilgiri Hostel Night 2025</div>
+                    <div class="event-time">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                      7:00 PM · Nilgiri Lawns
+                    </div>
+                    <div class="event-meta"><span class="chip chip-success">Open to All</span></div>
+                  </div>
+                </a>
+                <a href="pages/events.html" class="event-card">
+                  <div class="event-date-block">
+                    <div class="event-date-day">28</div>
+                    <div class="event-date-month">Mar</div>
+                  </div>
+                  <div class="event-info">
+                    <div class="event-title">NilBull Sports Day</div>
+                    <div class="event-time">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                      6:00 AM · Sports Complex
+                    </div>
+                    <div class="event-meta"><span class="chip chip-warning">Registration Open</span></div>
+                  </div>
+                </a>
+                <a href="pages/events.html" class="event-card" style="opacity: 0.7;">
+                  <div class="event-date-block" style="background:var(--color-surface); color:var(--color-text-muted);">
+                    <div class="event-date-day">05</div>
+                    <div class="event-date-month">Apr</div>
+                  </div>
+                  <div class="event-info">
+                    <div class="event-title">Open House Meeting</div>
+                    <div class="event-time">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                      9:00 PM · Mess Dining Hall
+                    </div>
+                    <div class="event-meta"><span class="chip chip-neutral">Mandatory</span></div>
+                  </div>
+                </a>
+              </div>
+              <a href="pages/events.html" class="btn btn-ghost mt-4">View All Events →</a>
+            </div>
+
+            <!-- Inventory -->
+            <div>
+              <div class="section-heading">
+                <div class="section-label">Resources</div>
+                <h2 class="section-title">Shared Resources & Inventory</h2>
+              </div>
+              <div class="card card-lg" style="padding: 0; overflow: hidden;">
+                <div class="inventory-row">
+                  <div class="inventory-row-left">
+                    <div class="inventory-icon">🪑</div>
+                    <div>
+                      <div class="inventory-name">Plastic Chairs</div>
+                      <div class="inventory-meta">Common Room</div>
+                    </div>
+                  </div>
+                  <div class="inventory-right"><span class="chip chip-success">Usable</span></div>
+                </div>
+                <div class="inventory-row">
+                  <div class="inventory-row-left">
+                    <div class="inventory-icon">🔊</div>
+                    <div>
+                      <div class="inventory-name">PA System</div>
+                      <div class="inventory-meta">Audio / Events</div>
+                    </div>
+                  </div>
+                  <div class="inventory-right"><span class="chip chip-warning">New Required</span></div>
+                </div>
+                <div class="inventory-row">
+                  <div class="inventory-row-left">
+                    <div class="inventory-icon">🏏</div>
+                    <div>
+                      <div class="inventory-name">Cricket Kit</div>
+                      <div class="inventory-meta">Sports Room</div>
+                    </div>
+                  </div>
+                  <div class="inventory-right"><span class="chip chip-danger">Lost</span></div>
+                </div>
+                <div class="inventory-row" style="border-bottom: none;">
+                  <div class="inventory-row-left">
+                    <div class="inventory-icon">🎾</div>
+                    <div>
+                      <div class="inventory-name">TT Tables</div>
+                      <div class="inventory-meta">Recreation Room</div>
+                    </div>
+                  </div>
+                  <div class="inventory-right"><span class="chip chip-info">Needs Repair</span></div>
+                </div>
+              </div>
+              <div class="mt-4 text-center">
+                <a href="pages/inventory.html" class="btn btn-ghost">Check Full Inventory →</a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ── 7. CLOSING STRIP ──────────────────────── -->
+      <section class="section" style="padding-block: var(--space-8); border-top: 1px solid var(--color-border-warm);">
+        <div class="container text-center">
+          <p style="font-family: var(--font-serif); font-size: var(--text-xl); color: var(--color-navy); font-style: italic;">
+            Built by people who carry Nilgiri forward.
+          </p>
+        </div>
+      </section>
+
+      <!-- ── DARK SECTION DEMO ───────────────────── -->
+      <section class="section section--dark" aria-label="About Nilgiri House">
+        <div class="container">
+          <div class="section-heading--center">
+            <div class="section-label section-label--dark">Our Spirit</div>
+            <h2 class="section-title section-title--dark">The NilBull Legacy</h2>
+            <p class="section-subtitle section-subtitle--dark">
+              Nilgiri House has been home to generations of IIT Delhi students since 1961. We are strength, stability, teamwork, and pride — embodied in the NilBull.
+            </p>
+          </div>
+          <div class="grid grid-3 gap-4">
+            <div class="glass-card" style="padding: var(--space-6); text-align: center;">
+              <div style="font-size: 2.5rem; margin-bottom: var(--space-3);">🐂</div>
+              <div style="font-family: var(--font-serif); font-size: var(--text-lg); font-weight: var(--fw-semi); color: var(--color-ivory); margin-bottom: var(--space-2);">Strength</div>
+              <p class="text-sm text-on-dark" style="opacity:0.7;">We face every challenge with resilience, as a unit.</p>
+            </div>
+            <div class="glass-card" style="padding: var(--space-6); text-align: center;">
+              <div style="font-size: 2.5rem; margin-bottom: var(--space-3);">🤝</div>
+              <div style="font-family: var(--font-serif); font-size: var(--text-lg); font-weight: var(--fw-semi); color: var(--color-ivory); margin-bottom: var(--space-2);">Teamwork</div>
+              <p class="text-sm text-on-dark" style="opacity:0.7;">Together, Nilgiri has always achieved more than the sum of its parts.</p>
+            </div>
+            <div class="glass-card" style="padding: var(--space-6); text-align: center;">
+              <div style="font-size: 2.5rem; margin-bottom: var(--space-3);">🏆</div>
+              <div style="font-family: var(--font-serif); font-size: var(--text-lg); font-weight: var(--fw-semi); color: var(--color-ivory); margin-bottom: var(--space-2);">Legacy</div>
+              <p class="text-sm text-on-dark" style="opacity:0.7;">Decades of champions. One proud house. Forever Nilgiri.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ═══════════════════════════════════════════════
+         FOOTER
+    ════════════════════════════════════════════════ -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="container">
+        <div class="footer-top">
+
+          <!-- Brand column -->
+          <div class="footer-brand-col">
+            <img src="assets/nilgiri-logo.png" alt="Nilgiri House Logo" style="width:52px;height:52px;object-fit:contain;margin-bottom:var(--space-4);opacity:0.9;" id="footerLogo" />
+            <div class="footer-brand-name">Nilgiri House</div>
+            <div class="footer-brand-tagline">Teamwork makes dream work.<br/>Home of the NilBull since 1961.</div>
+            <div class="flex gap-3">
+              <a href="pages/guest-house.html" class="btn btn-on-dark btn-sm">Book Guest House</a>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div>
+            <div class="footer-col-title">Navigate</div>
+            <div class="footer-links">
+              <a href="index.html"              class="footer-link">Home</a>
+              <a href="pages/contacts.html"     class="footer-link">Contacts</a>
+              <a href="pages/guest-house.html"  class="footer-link">Guest House</a>
+              <a href="pages/complaints.html"   class="footer-link">Complaints</a>
+              <a href="pages/inventory.html"    class="footer-link">Inventory</a>
+              <a href="pages/events.html"       class="footer-link">Events</a>
+            </div>
+          </div>
+
+          <!-- Resources -->
+          <div>
+            <div class="footer-col-title">Resources</div>
+            <div class="footer-links">
+              <a href="#" class="footer-link">Hostel Rules</a>
+              <a href="#" class="footer-link">Fee Payment</a>
+              <a href="#" class="footer-link">Room Allotment</a>
+              <a href="#" class="footer-link">Alumni Network</a>
+              <a href="#" class="footer-link">IIT Delhi Website</a>
+            </div>
+          </div>
+
+          <!-- Contact -->
+          <div>
+            <div class="footer-col-title">Contact</div>
+            <div class="footer-contact-item">
+              <svg class="footer-contact-icon" style="width:16px;height:16px;flex-shrink:0;margin-top:2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Nilgiri House, IIT Delhi Campus, Hauz Khas, New Delhi – 110016
+            </div>
+            <div class="footer-contact-item">
+              <svg class="footer-contact-icon" style="width:16px;height:16px;flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 0112 19a19.5 19.5 0 01-7.81-4.19 19.79 19.79 0 01-4-8.63A2 2 0 012.18 4H5"></path></svg>
+              +91-11-2659-XXXX
+            </div>
+            <div class="footer-contact-item">
+              <svg class="footer-contact-icon" style="width:16px;height:16px;flex-shrink:0;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              nilgiri.warden@iitd.ac.in
+            </div>
+          </div>
+
+        </div>
+
+        <div class="footer-bottom">
+          <div class="footer-copyright">
+            © 2025 Nilgiri House, IIT Delhi. All rights reserved.
+          </div>
+          <div class="footer-badge">Built with pride by Nilgiri residents</div>
+        </div>
+      </div>
+    </footer>
+
+  </div><!-- .page-wrapper -->
+
+  <!-- ── JavaScript ────────────────────────────── -->
+  <script src="scripts/main.js"></script>
+</body>
+</html>
