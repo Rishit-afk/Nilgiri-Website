@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Complaints | Nilgiri House</title>
+  <link rel="icon" type="image/png" href="../assets/nilgiri-logo.png"/>
+  <link rel="stylesheet" href="../styles/design-system.css"/>
+  <style>
+    .page-hero{background:linear-gradient(135deg,var(--color-navy-dark) 0%,var(--color-teal) 100%);padding:var(--space-16) 0 var(--space-12);position:relative;overflow:hidden;}
+    .page-hero::before{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px,rgba(255,255,255,0.035) 1px,transparent 0);background-size:32px 32px;pointer-events:none;}
+    .page-hero-content{position:relative;z-index:1;}
+    .breadcrumb{display:flex;align-items:center;gap:var(--space-2);font-size:var(--text-xs);color:var(--color-text-on-dark-2);margin-bottom:var(--space-4);letter-spacing:var(--ls-wide);}
+    .breadcrumb a{color:var(--color-accent-hover);}
+    .coming-soon-card{text-align:center;padding:var(--space-20) var(--space-8);background:var(--color-warm-white);border-radius:var(--radius-2xl);border:1px solid var(--color-border-warm);box-shadow:var(--shadow-md);}
+    .coming-soon-icon{font-size:4rem;margin-bottom:var(--space-5);}
+    .coming-soon-title{font-family:var(--font-serif);font-size:var(--text-2xl);font-weight:var(--fw-bold);color:var(--color-text-primary);margin-bottom:var(--space-3);}
+    .coming-soon-text{color:var(--color-text-muted);max-width:420px;margin:0 auto;}
+  </style>
+</head>
+<body>
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <nav class="drawer" id="drawer" role="navigation" aria-label="Mobile navigation">
+    <div class="drawer-header"><span class="drawer-brand">Nilgiri House</span><button class="drawer-close" id="drawerClose" aria-label="Close">✕</button></div>
+        <div class="drawer-nav">
+      <a href="../index.html"       class="drawer-nav-link" data-page="home">
+        <svg class="drawer-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Home
+      </a>
+      <a href="contacts.html" class="drawer-nav-link" data-page="contacts">
+        <svg class="drawer-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Contacts
+      </a>
+      <a href="guest-house.html" class="drawer-nav-link" data-page="guest-house">
+        <svg class="drawer-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+        Guest House
+      </a>
+      <a href="complaints.html" class="drawer-nav-link active" data-page="complaints">
+        <svg class="drawer-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        Complaints
+      </a>
+      <a href="inventory.html" class="drawer-nav-link" data-page="inventory">
+        <svg class="drawer-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        Inventory
+      </a>
+      <a href="events.html" class="drawer-nav-link" data-page="events">
+        <svg class="drawer-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Events
+      </a>
+    </div>
+    <div class="drawer-footer"><p class="drawer-footer-text">Nilgiri House · IIT Delhi · Est. 1961</p></div>
+  </nav>
+  <header class="site-header" id="siteHeader" role="banner">
+    <div class="container"><div class="header-inner">
+      <a href="../index.html" class="header-brand">
+        <img src="../assets/nilgiri-logo.png" alt="Nilgiri House Logo" class="header-logo" id="headerLogo"/>
+        <div class="header-brand-text"><span class="header-brand-name">Nilgiri House</span><span class="header-brand-tagline">Teamwork makes dream work</span></div>
+      </a>
+            <nav class="header-nav" aria-label="Main navigation">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="contacts.html" class="nav-link">Contacts</a>
+        <a href="guest-house.html" class="nav-link">Guest House</a>
+        <a href="complaints.html" class="nav-link active">Complaints</a>
+        <a href="inventory.html" class="nav-link">Inventory</a>
+        <a href="events.html" class="nav-link">Events</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span></button>
+    </div></div>
+  </header>
+  <div class="page-wrapper">
+    <main class="main-content">
+      <!-- ── PAGE HERO ──────────────────────────────────────── -->
+      <section class="page-hero">
+        <div class="container"><div class="page-hero-content">
+          <div class="breadcrumb"><a href="../index.html">Home</a><span class="breadcrumb-sep">›</span><span>Complaints</span></div>
+          <div class="section-label section-label--dark">Utility</div>
+          <h1 style="font-family:var(--font-serif);font-size:clamp(2rem,5vw,3.5rem);font-weight:var(--fw-extrabold);color:var(--color-ivory);letter-spacing:var(--ls-tight);line-height:var(--lh-tight);">Report an Issue</h1>
+          <p style="color:var(--color-text-on-dark-2);font-size:var(--text-md);margin-top:var(--space-4);max-width:480px;">Use the appropriate form so the right team can respond faster.</p>
+        </div></div>
+      </section>
+
+      <!-- ── COMPLAINTS FORMS ───────────────────────────────── -->
+      <section class="section section--surface pt-8 pb-12" aria-label="Complaint Forms">
+        <div class="container">
+          
+          <div class="grid grid-2 gap-8 lg:gap-12" id="complaints-grid">
+            
+            <!-- FORM 1: MESS ISSUE -->
+            <div class="card p-6 md:p-8" id="mess-complaint-card">
+              <div class="mb-6 border-b border-warm pb-4">
+                <div class="flex items-center gap-3 mb-2">
+                  <div class="w-10 h-10 rounded bg-navy text-white flex items-center justify-center text-lg">🍲</div>
+                  <h2 class="font-serif text-2xl font-bold color-navy">Mess Issue</h2>
+                </div>
+                <p class="text-secondary text-sm">Report food quality, hygiene, or timing issues to the Mess Secretary.</p>
+              </div>
+
+              <form class="flex-col gap-4" id="messForm">
+                <div class="grid grid-2 gap-4">
+                  <div class="form-group">
+                    <label class="form-label" for="messName">Name</label>
+                    <input type="text" id="messName" class="form-control" placeholder="Resident Name" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="messRoom">Room Number</label>
+                    <input type="text" id="messRoom" class="form-control" placeholder="e.g. 104" required />
+                  </div>
+                </div>
+
+                <div class="form-group mt-4">
+                  <label class="form-label" for="messPhone">Phone Number</label>
+                  <input type="tel" id="messPhone" class="form-control" placeholder="+91" required />
+                </div>
+
+                <div class="form-group mt-4">
+                  <label class="form-label" for="messIssueType">Issue Type</label>
+                  <select id="messIssueType" class="form-control" required>
+                    <option value="" disabled selected>Select an issue category</option>
+                    <option value="food quality">Food Quality</option>
+                    <option value="hygiene">Hygiene</option>
+                    <option value="timing">Timing</option>
+                    <option value="staff conduct">Staff Conduct</option>
+                    <option value="quantity">Quantity</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+
+                <div class="form-group mt-4">
+                  <label class="form-label" for="messTitle">Issue Title</label>
+                  <input type="text" id="messTitle" class="form-control" placeholder="Short description of the problem" required />
+                </div>
+
+                <div class="form-group mt-4">
+                  <label class="form-label" for="messDesc">Detailed Description</label>
+                  <textarea id="messDesc" class="form-control" placeholder="Provide clear details to help us investigate..." required></textarea>
+                </div>
+
+                <div class="form-group mt-4 mb-6">
+                  <label class="form-label" for="messContactPref">Preferred Contact Method</label>
+                  <select id="messContactPref" class="form-control">
+                    <option value="whatsapp">WhatsApp</option>
+                    <option value="call">Phone Call</option>
+                    <option value="email">Email</option>
+                  </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-full justify-center">Submit Mess Issue</button>
+              </form>
+            </div>
+
+
+            <!-- FORM 2: MAINTENANCE ISSUE -->
+            <div class="card p-6 md:p-8" id="maintenance-complaint-card">
+              <div class="mb-6 border-b border-warm pb-4">
+                <div class="flex items-center gap-3 mb-2">
+                  <div class="w-10 h-10 rounded bg-teal text-white flex items-center justify-center text-lg" style="background:var(--color-teal);">🔧</div>
+                  <h2 class="font-serif text-2xl font-bold color-navy">Maintenance Issue</h2>
+                </div>
+                <p class="text-secondary text-sm">Report infrastructure, electrical, or plumbing issues to the Maintenance Secretary.</p>
+              </div>
+
+              <form class="flex-col gap-4" id="maintForm">
+                <div class="grid grid-2 gap-4">
+                  <div class="form-group">
+                    <label class="form-label" for="maintName">Name</label>
+                    <input type="text" id="maintName" class="form-control" placeholder="Resident Name" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="maintRoom">Room Number</label>
+                    <input type="text" id="maintRoom" class="form-control" placeholder="e.g. 104" required />
+                  </div>
+                </div>
+
+                <div class="form-group mt-4">
+                  <label class="form-label" for="maintPhone">Phone Number</label>
+                  <input type="tel" id="maintPhone" class="form-control" placeholder="+91" required />
+                </div>
+
+                <div class="grid grid-2 gap-4 mt-4">
+                  <div class="form-group">
+                    <label class="form-label" for="maintIssueType">Maintenance Type</label>
+                    <select id="maintIssueType" class="form-control" required>
+                      <option value="" disabled selected>Select category</option>
+                      <option value="electrical">Electrical</option>
+                      <option value="plumbing">Plumbing</option>
+                      <option value="furniture">Furniture</option>
+                      <option value="water">Water supply</option>
+                      <option value="room repair">Room repair</option>
+                      <option value="common area">Common area</option>
+                      <option value="other">Other</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="maintPriority">Priority</label>
+                    <select id="maintPriority" class="form-control">
+                      <option value="low">Low (Routine)</option>
+                      <option value="medium" selected>Medium</option>
+                      <option value="urgent">Urgent</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group mt-4">
+                  <label class="form-label" for="maintTitle">Issue Title</label>
+                  <input type="text" id="maintTitle" class="form-control" placeholder="Short description of the problem" required />
+                </div>
+
+                <div class="form-group mt-4">
+                  <label class="form-label" for="maintDesc">Detailed Description</label>
+                  <textarea id="maintDesc" class="form-control" placeholder="Describe the issue. Include locations or specifics if necessary." required></textarea>
+                </div>
+
+                <div class="grid grid-2 gap-4 mt-4 mb-6">
+                  <div class="form-group">
+                    <label class="form-label" for="maintImage">Upload Image (Optional)</label>
+                    <input type="file" id="maintImage" class="form-control" accept="image/*" style="padding-top:var(--space-2); padding-bottom:var(--space-2);" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="maintContactPref">Preferred Contact</label>
+                    <select id="maintContactPref" class="form-control">
+                      <option value="whatsapp">WhatsApp</option>
+                      <option value="call">Phone Call</option>
+                      <option value="email">Email</option>
+                    </select>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-full justify-center">Submit Maintenance Issue</button>
+              </form>
+            </div>
+
+          </div>
+
+          <!-- UX NOTES -->
+          <div class="mt-8 text-center" style="max-width: 600px; margin-inline: auto;">
+            <div class="p-4 bg-warm-white border border-warm rounded-lg text-sm text-secondary">
+              <p class="mb-2 font-medium color-navy">Please provide clear details for faster resolution.</p>
+              <p>Emergency issues should be reported directly to the relevant contact via the <a href="contacts.html" class="text-accent underline hover:text-navy transition-colors">Contacts page</a>.</p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+        <footer class="site-footer">
+      <div class="container">
+        
+        <div class="footer-top">
+          <!-- Brand -->
+          <div>
+            <div class="footer-brand-name">Nilgiri House</div>
+            <div class="footer-brand-tagline">Teamwork makes dream work</div>
+          </div>
+          
+          <!-- Quick Links -->
+          <div>
+            <div class="footer-col-title">Quick Links</div>
+            <div class="footer-links">
+              <a href="../index.html" class="footer-link">Home</a>
+              <a href="contacts.html" class="footer-link">Point of Contact</a>
+              <a href="guest-house.html" class="footer-link">Guest House</a>
+              <a href="complaints.html" class="footer-link">Complaints</a>
+              <a href="inventory.html" class="footer-link">Inventory</a>
+              <a href="events.html" class="footer-link">Events</a>
+            </div>
+          </div>
+
+          <!-- Resources -->
+          <div>
+            <div class="footer-col-title">Resources</div>
+            <div class="footer-links">
+              <a href="#" class="footer-link">Hostel Rules</a>
+              <a href="#" class="footer-link">Fee Payment</a>
+              <a href="#" class="footer-link">Room Allotment</a>
+              <a href="#" class="footer-link">Alumni Network</a>
+              <a href="https://home.iitd.ac.in/" target="_blank" class="footer-link">IITD Website</a>
+            </div>
+          </div>
+
+          <!-- Contact -->
+          <div>
+            <div class="footer-col-title">Contact</div>
+            <div class="footer-contact-item">
+              <svg class="footer-contact-icon" style="width:16px;height:16px;flex-shrink:0;margin-top:2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Nilgiri House, IIT Delhi Campus, Hauz Khas, New Delhi
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="footer-copyright">
+            © 2025 Nilgiri House, IIT Delhi. All rights reserved.
+          </div>
+          <div class="footer-badge">Built with pride by Nilgiri residents</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script src="../scripts/main.js"></script>
+</body>
+</html>
