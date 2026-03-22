@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Contacts — Nilgiri House IIT Delhi. Wardens, staff, and emergency contacts." />
+  <title>Contacts | Nilgiri House</title>
+  <link rel="icon" type="image/png" href="../assets/nilgiri-logo.png" />
+  <link rel="stylesheet" href="../styles/design-system.css" />
+  <style>
+    .page-hero { background: linear-gradient(135deg, var(--color-navy-dark) 0%, var(--color-teal) 100%); padding: var(--space-16) 0 var(--space-12); position: relative; overflow: hidden; }
+    .page-hero::before { content:''; position:absolute; inset:0; background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.035) 1px, transparent 0); background-size: 32px 32px; pointer-events:none; }
+    .page-hero-content { position: relative; z-index: 1; }
+    .breadcrumb { display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-xs); color: var(--color-text-on-dark-2); margin-bottom: var(--space-4); letter-spacing: var(--ls-wide); }
+    .breadcrumb a { color: var(--color-accent-hover); }
+    .breadcrumb-sep { opacity: 0.4; }
+    .coming-soon-card { text-align: center; padding: var(--space-20) var(--space-8); background: var(--color-warm-white); border-radius: var(--radius-2xl); border: 1px solid var(--color-border-warm); box-shadow: var(--shadow-md); }
+    .coming-soon-icon { font-size: 4rem; margin-bottom: var(--space-5); }
+    .coming-soon-title { font-family: var(--font-serif); font-size: var(--text-2xl); font-weight: var(--fw-bold); color: var(--color-text-primary); margin-bottom: var(--space-3); }
+    .coming-soon-text { color: var(--color-text-muted); max-width: 420px; margin: 0 auto; }
+  </style>
+</head>
+<body>
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <nav class="drawer" id="drawer" role="navigation" aria-label="Mobile navigation">
+    <div class="drawer-header"><span class="drawer-brand">Nilgiri House</span><button class="drawer-close" id="drawerClose">✕</button></div>
+        <div class="drawer-nav">
+      <a href="../index.html"       class="drawer-nav-link" data-page="home">
+        <svg class="drawer-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Home
+      </a>
+      <a href="contacts.html" class="drawer-nav-link active" data-page="contacts">
+        <svg class="drawer-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Contacts
+      </a>
+      <a href="guest-house.html" class="drawer-nav-link" data-page="guest-house">
+        <svg class="drawer-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+        Guest House
+      </a>
+      <a href="complaints.html" class="drawer-nav-link" data-page="complaints">
+        <svg class="drawer-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        Complaints
+      </a>
+      <a href="inventory.html" class="drawer-nav-link" data-page="inventory">
+        <svg class="drawer-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        Inventory
+      </a>
+      <a href="events.html" class="drawer-nav-link" data-page="events">
+        <svg class="drawer-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Events
+      </a>
+    </div>
+    <div class="drawer-footer"><p class="drawer-footer-text">Nilgiri House · IIT Delhi · Est. 1961</p></div>
+  </nav>
+
+  <header class="site-header" id="siteHeader" role="banner">
+    <div class="container">
+      <div class="header-inner">
+        <a href="../index.html" class="header-brand">
+          <img src="../assets/nilgiri-logo.png" alt="Nilgiri House Logo" class="header-logo" id="headerLogo" />
+          <div class="header-brand-text"><span class="header-brand-name">Nilgiri House</span><span class="header-brand-tagline">Teamwork makes dream work</span></div>
+        </a>
+              <nav class="header-nav" aria-label="Main navigation">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="contacts.html" class="nav-link active">Contacts</a>
+        <a href="guest-house.html" class="nav-link">Guest House</a>
+        <a href="complaints.html" class="nav-link">Complaints</a>
+        <a href="inventory.html" class="nav-link">Inventory</a>
+        <a href="events.html" class="nav-link">Events</a>
+      </nav>
+        <button class="hamburger" id="hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="drawer"><span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-wrapper">
+    <main class="main-content">
+      <section class="page-hero">
+        <div class="container"><div class="page-hero-content">
+          <div class="breadcrumb"><a href="../index.html">Home</a><span class="breadcrumb-sep">›</span><span>Contacts</span></div>
+          <div class="section-label section-label--dark">Directory</div>
+          <h1 style="font-family:var(--font-serif);font-size:clamp(2rem,5vw,3.5rem);font-weight:var(--fw-extrabold);color:var(--color-ivory);letter-spacing:var(--ls-tight);line-height:var(--lh-tight);">Contacts</h1>
+          <p style="color:var(--color-text-on-dark-2);font-size:var(--text-md);margin-top:var(--space-4);max-width:480px;">Wardens, staff, student representatives, and emergency numbers — all in one place.</p>
+        </div></div>
+      </section>
+      <!-- ── DIRECTORY HEADER & FILTERS ──────────────────────── -->
+      <section class="section section--surface pt-8 pb-8" aria-label="Directory Filters">
+        <div class="container">
+          <div class="text-center mb-8">
+            <h2 class="section-title text-3xl mb-2">Point of Contact</h2>
+            <p class="section-subtitle mx-auto" style="max-width: 500px;">
+              Choose the right contact for faster help and smoother coordination.
+            </p>
+          </div>
+
+          <!-- Filter Chips -->
+          <div class="flex flex-wrap justify-center gap-3 mb-10">
+            <button class="chip chip-navy" aria-pressed="true">All</button>
+            <button class="chip chip-neutral">Sports</button>
+            <button class="chip chip-neutral">SAC</button>
+            <button class="chip chip-neutral">Culturals</button>
+            <button class="chip chip-neutral">Technology</button>
+            <button class="chip chip-neutral">Mess</button>
+            <button class="chip chip-neutral">Maintenance</button>
+            <button class="chip chip-neutral">Admin</button>
+          </div>
+          
+          <!-- POC Grid -->
+          <div class="grid grid-3 gap-6" id="poc-grid">
+            
+            <!-- Card 1: Admin -->
+            <div class="card poc-card" data-category="admin">
+              <div class="poc-header">
+                <div class="poc-avatar">👨‍💼</div>
+                <div class="poc-identity">
+                  <h3 class="poc-name" title="Dr. Ramesh Kumar">Dr. Ramesh Kumar</h3>
+                  <div class="poc-role">House Warden</div>
+                  <div class="chip chip-neutral" style="margin-top: 2px;">Admin</div>
+                </div>
+              </div>
+              <div class="poc-desc">
+                Oversees hostel administration, disciplinary matters, and final approvals for guest house bookings.
+              </div>
+              <div class="poc-contact-block">
+                <a href="tel:+911126591234" class="poc-contact-row">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                  <span>+91-11-2659-1234</span>
+                </a>
+                <a href="mailto:warden.nilgiri@admin.iitd.ac.in" class="poc-contact-row">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                  <span>warden.nilgiri@iitd.ac.in</span>
+                </a>
+                <div class="poc-actions-row">
+                  <a href="tel:+911126591234" class="btn btn-secondary">Call</a>
+                  <a href="mailto:warden.nilgiri@admin.iitd.ac.in" class="btn btn-secondary">Email</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2: Sports -->
+            <div class="card poc-card" data-category="sports">
+              <div class="poc-header">
+                <div class="poc-avatar">🏃‍♂️</div>
+                <div class="poc-identity">
+                  <h3 class="poc-name" title="Aryan Sharma">Aryan Sharma</h3>
+                  <div class="poc-role">Sports Secretary</div>
+                  <div class="chip chip-neutral" style="margin-top: 2px;">Sports</div>
+                </div>
+              </div>
+              <div class="poc-desc">
+                Sports equipment inventory, GC participation coordination, and intra-hostel tournaments.
+              </div>
+              <div class="poc-contact-block">
+                <a href="tel:+919876543210" class="poc-contact-row">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                  <span>+91-98765-43210</span>
+                </a>
+                <a href="mailto:sports.nilgiri@iitd.ac.in" class="poc-contact-row">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                  <span>sports.nilgiri@iitd.ac.in</span>
+                </a>
+                <div class="poc-actions-row">
+                  <a href="tel:+919876543210" class="btn btn-secondary">Call</a>
+                  <a href="mailto:sports.nilgiri@iitd.ac.in" class="btn btn-secondary">Email</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 3: SAC -->
+            <div class="card poc-card" data-category="sac">
+              <div class="poc-header">
+                <div class="poc-avatar">🏛</div>
+                <div class="poc-identity">
+                  <h3 class="poc-name" title="Kriti Verma">Kriti Verma</h3>
+                  <div class="poc-role">SAC Secretary</div>
+                  <div class="chip chip-neutral" style="margin-top: 2px;">SAC</div>
+                </div>
+              </div>
+              <div class="poc-desc">
+                Voice of Nilgiri at the Student Affairs Council. Welfare initiatives and policy advocacy.
+              </div>
+              <div class="poc-contact-block">
+                <a href="tel:+919988776655" class="poc-contact-row">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                  <span>+91-99887-76655</span>
+                </a>
+                <a href="mailto:sac.nilgiri@iitd.ac.in" class="poc-contact-row">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                  <span>sac.nilgiri@iitd.ac.in</span>
+                </a>
+                <div class="poc-actions-row">
+                  <a href="tel:+919988776655" class="btn btn-secondary">Call</a>
+                  <a href="mailto:sac.nilgiri@iitd.ac.in" class="btn btn-secondary">Email</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 4: Culturals -->
+            <div class="card poc-card" data-category="culturals">
+              <div class="poc-header">
+                <div class="poc-avatar">🎭</div>
+                <div class="poc-identity">
+                  <h3 class="poc-name" title="Aditi Singh">Aditi Singh</h3>
+                  <div class="poc-role">Culturals Secretary</div>
+                  <div class="chip chip-neutral" style="margin-top: 2px;">Culturals</div>
+                </div>
+              </div>
+              <div class="poc-desc">
+                Music room management, BRCA club coordination, and cultural festivals (Rendezvous).
+              </div>
+              <div class="poc-contact-block">
+                <a href="tel:+919876512345" class="poc-contact-row">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                  <span>+91-98765-12345</span>
+                </a>
+                <a href="mailto:cult.nilgiri@iitd.ac.in" class="poc-contact-row">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                  <span>cult.nilgiri@iitd.ac.in</span>
+                </a>
+                <div class="poc-actions-row">
+                  <a href="tel:+919876512345" class="btn btn-secondary">Call</a>
+                  <a href="mailto:cult.nilgiri@iitd.ac.in" class="btn btn-secondary">Email</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 5: Technology -->
+            <div class="card poc-card" data-category="technology">
+              <div class="poc-header">
+                <div class="poc-avatar">💻</div>
+                <div class="poc-identity">
+                  <h3 class="poc-name" title="Rohan Gupta">Rohan Gupta</h3>
+                  <div class="poc-role">Technology Secretary</div>
+                  <div class="chip chip-neutral" style="margin-top: 2px;">Technology</div>
+                </div>
+              </div>
+              <div class="poc-desc">
+                Computer room maintenance, Wi-Fi issues, BSA coordination, and tech support.
+              </div>
+              <div class="poc-contact-block">
+                <a href="tel:+919123456789" class="poc-contact-row">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                  <span>+91-91234-56789</span>
+                </a>
+                <a href="mailto:tech.nilgiri@iitd.ac.in" class="poc-contact-row">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                  <span>tech.nilgiri@iitd.ac.in</span>
+                </a>
+                <div class="poc-actions-row">
+                  <a href="tel:+919123456789" class="btn btn-secondary">Call</a>
+                  <a href="mailto:tech.nilgiri@iitd.ac.in" class="btn btn-secondary">Email</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 6: Maintenance -->
+            <div class="card poc-card" data-category="maintenance">
+              <div class="poc-header">
+                <div class="poc-avatar">🔧</div>
+                <div class="poc-identity">
+                  <h3 class="poc-name" title="Rajeev Mishra">Rajeev Mishra</h3>
+                  <div class="poc-role">Maintenance Secy</div>
+                  <div class="chip chip-neutral" style="margin-top: 2px;">Maintenance</div>
+                </div>
+              </div>
+              <div class="poc-desc">
+                Day-to-day facilities, room repairs, electrical, plumbing, and washing machines.
+              </div>
+              <div class="poc-contact-block">
+                <a href="tel:+919811223344" class="poc-contact-row">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                  <span>+91-98112-23344</span>
+                </a>
+                <a href="mailto:maint.nilgiri@iitd.ac.in" class="poc-contact-row">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                  <span>maint.nilgiri@iitd.ac.in</span>
+                </a>
+                <div class="poc-actions-row">
+                  <a href="tel:+919811223344" class="btn btn-secondary">Call</a>
+                  <a href="mailto:maint.nilgiri@iitd.ac.in" class="btn btn-secondary">Email</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 7: Mess -->
+            <div class="card poc-card" data-category="mess">
+              <div class="poc-header">
+                <div class="poc-avatar">🍲</div>
+                <div class="poc-identity">
+                  <h3 class="poc-name" title="Sanya Kapoor">Sanya Kapoor</h3>
+                  <div class="poc-role">Mess Secretary</div>
+                  <div class="chip chip-neutral" style="margin-top: 2px;">Mess</div>
+                </div>
+              </div>
+              <div class="poc-desc">
+                Menu finalization, food quality checks, BHM coordination, and mess worker welfare.
+              </div>
+              <div class="poc-contact-block">
+                <a href="tel:+919001122334" class="poc-contact-row">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                  <span>+91-90011-22334</span>
+                </a>
+                <a href="mailto:mess.nilgiri@iitd.ac.in" class="poc-contact-row">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                  <span>mess.nilgiri@iitd.ac.in</span>
+                </a>
+                <div class="poc-actions-row">
+                  <a href="tel:+919001122334" class="btn btn-secondary">Call</a>
+                  <a href="mailto:mess.nilgiri@iitd.ac.in" class="btn btn-secondary">Email</a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ── ADMIN SECTION: ADD NEW CONTACT ──────────────────────── -->
+      <section class="section pt-0 pb-12" aria-label="Admin Controls">
+        <div class="container">
+          <div class="card card-lg" style="max-width: 800px; margin: 0 auto;">
+            <div class="flex" style="justify-content: space-between; align-items: flex-start; margin-bottom: var(--space-6);">
+              <div>
+                <h3 class="section-title text-xl mb-1">Add New Contact</h3>
+                <p class="text-sm text-muted">Admin access required. This will be added to the directory.</p>
+              </div>
+              <div class="chip chip-neutral" style="margin-top: 4px;">Admin Only</div>
+            </div>
+
+            <form class="grid grid-2 gap-4" onsubmit="event.preventDefault(); alert('Form submitted! Ready for backend integration.');">
+              <!-- Name -->
+              <div class="form-group">
+                <label for="poc-name" class="form-label">Full Name</label>
+                <input type="text" id="poc-name" class="form-input" placeholder="e.g. John Doe" required>
+              </div>
+              <!-- Role -->
+              <div class="form-group">
+                <label for="poc-role" class="form-label">Role Title</label>
+                <input type="text" id="poc-role" class="form-input" placeholder="e.g. House Secretary" required>
+              </div>
+              <!-- Category -->
+              <div class="form-group">
+                <label for="poc-category" class="form-label">Category</label>
+                <select id="poc-category" class="form-input" required>
+                  <option value="" disabled selected>Select category...</option>
+                  <option value="Admin">Admin</option>
+                  <option value="Sports">Sports</option>
+                  <option value="SAC">SAC</option>
+                  <option value="Culturals">Culturals</option>
+                  <option value="Technology">Technology</option>
+                  <option value="Mess">Mess</option>
+                  <option value="Maintenance">Maintenance</option>
+                </select>
+              </div>
+              <!-- Phone -->
+              <div class="form-group">
+                <label for="poc-phone" class="form-label">Phone Number</label>
+                <input type="tel" id="poc-phone" class="form-input" placeholder="+91-XXXXX-XXXXX" required>
+              </div>
+              <!-- Email -->
+              <div class="form-group" style="grid-column: span 2;">
+                <label for="poc-email" class="form-label">Email Address</label>
+                <input type="email" id="poc-email" class="form-input" placeholder="contact@iitd.ac.in" required>
+              </div>
+              <!-- Scope -->
+              <div class="form-group" style="grid-column: span 2;">
+                <label for="poc-scope" class="form-label">Scope / Responsibilities (1 line)</label>
+                <input type="text" id="poc-scope" class="form-input" placeholder="Brief description of what this POC handles" required>
+              </div>
+              <!-- Submit -->
+              <div class="form-group" style="grid-column: span 2; margin-top: var(--space-4);">
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                  Add Point of Contact
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+        <footer class="site-footer">
+      <div class="container">
+        
+        <div class="footer-top">
+          <!-- Brand -->
+          <div>
+            <div class="footer-brand-name">Nilgiri House</div>
+            <div class="footer-brand-tagline">Teamwork makes dream work</div>
+          </div>
+          
+          <!-- Quick Links -->
+          <div>
+            <div class="footer-col-title">Quick Links</div>
+            <div class="footer-links">
+              <a href="../index.html" class="footer-link">Home</a>
+              <a href="contacts.html" class="footer-link">Point of Contact</a>
+              <a href="guest-house.html" class="footer-link">Guest House</a>
+              <a href="complaints.html" class="footer-link">Complaints</a>
+              <a href="inventory.html" class="footer-link">Inventory</a>
+              <a href="events.html" class="footer-link">Events</a>
+            </div>
+          </div>
+
+          <!-- Resources -->
+          <div>
+            <div class="footer-col-title">Resources</div>
+            <div class="footer-links">
+              <a href="#" class="footer-link">Hostel Rules</a>
+              <a href="#" class="footer-link">Fee Payment</a>
+              <a href="#" class="footer-link">Room Allotment</a>
+              <a href="#" class="footer-link">Alumni Network</a>
+              <a href="https://home.iitd.ac.in/" target="_blank" class="footer-link">IITD Website</a>
+            </div>
+          </div>
+
+          <!-- Contact -->
+          <div>
+            <div class="footer-col-title">Contact</div>
+            <div class="footer-contact-item">
+              <svg class="footer-contact-icon" style="width:16px;height:16px;flex-shrink:0;margin-top:2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Nilgiri House, IIT Delhi Campus, Hauz Khas, New Delhi
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="footer-copyright">
+            © 2025 Nilgiri House, IIT Delhi. All rights reserved.
+          </div>
+          <div class="footer-badge">Built with pride by Nilgiri residents</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script src="../scripts/main.js"></script>
+</body>
+</html>
